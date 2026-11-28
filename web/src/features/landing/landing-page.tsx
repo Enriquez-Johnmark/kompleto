@@ -1,3 +1,4 @@
+import { PlusIcon } from "lucide-react"
 import { Link, ScrollRestoration } from "react-router"
 
 import dashboard from "../../../../docs/showcase/desktop-1-dashboard.png"
@@ -145,7 +146,7 @@ export function LandingPage() {
   return (
     <div className="min-h-svh bg-background">
       <ScrollRestoration />
-      <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
+      <header className="sticky top-0 z-10 border-b bg-background">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 py-3">
           <Link to="/welcome" aria-label="Kompleto home">
             <Logo />
@@ -396,9 +397,10 @@ export function LandingPage() {
               <details key={item.question} className="group border-t py-4">
                 <summary className="flex cursor-pointer list-none justify-between gap-4 font-heading text-lg font-semibold [&::-webkit-details-marker]:hidden">
                   {item.question}
-                  <span aria-hidden="true" className="font-mono text-primary group-open:rotate-45">
-                    +
-                  </span>
+                  <PlusIcon
+                    aria-hidden="true"
+                    className="mt-1 size-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-45"
+                  />
                 </summary>
                 <p className="mt-2 text-muted-foreground">{item.answer}</p>
               </details>

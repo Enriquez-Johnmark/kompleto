@@ -1,4 +1,6 @@
-/** One client's documents for a month, set like a printed receipt. Example
+import { CheckIcon } from "lucide-react"
+
+/** One client's documents for a month, as Kompleto shows them. Example
  *  data only. */
 const items = [
   { document: "Sales invoices issued", uploaded: true },
@@ -12,30 +14,31 @@ export function ChecklistSample() {
   return (
     <figure
       aria-label="Example: Dela Cruz Pharmacy's December 2026 documents, two uploaded and three not yet, cut-off Sunday 10 January 2027"
-      className="relative min-w-0 rotate-1 rounded-sm border bg-card px-6 pt-6 pb-7 font-mono text-[0.8rem] leading-relaxed shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] transition-transform duration-300 hover:rotate-0 motion-reduce:transition-none max-md:rotate-0"
+      className="min-w-0 overflow-hidden rounded-lg bg-card text-sm shadow-[0_18px_40px_-24px_rgb(0_0_0/0.35)] ring-1 ring-border"
     >
-      <div className="border-b border-dashed pb-3 text-center">
-        <p className="font-semibold tracking-wider">DELA CRUZ PHARMACY</p>
-        <p className="text-muted-foreground">December 2026 · 1601-C, 2550Q</p>
+      <div className="flex items-baseline justify-between gap-3 bg-sidebar px-5 py-3 text-sidebar-foreground">
+        <p className="font-semibold [font-stretch:92%]">Dela Cruz Pharmacy</p>
+        <p className="text-xs text-sidebar-muted">December 2026 · 1601-C, 2550Q</p>
       </div>
-      <ul className="grid gap-2 py-3">
+      <ul className="grid divide-y px-5">
         {items.map((item) => (
-          <li key={item.document} className="flex items-baseline gap-3">
+          <li key={item.document} className="flex items-center gap-3 py-2.5">
             <span className="min-w-0 flex-1">{item.document}</span>
             <span
               className={
                 item.uploaded
-                  ? "shrink-0 rounded-full bg-primary/10 px-2 text-[0.7rem] font-semibold text-primary"
-                  : "shrink-0 rounded-full bg-amber-100 px-2 text-[0.7rem] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300"
+                  ? "inline-flex shrink-0 items-center gap-1 rounded-sm bg-success/10 px-1.5 py-0.5 text-xs font-semibold text-success"
+                  : "shrink-0 rounded-sm bg-warning/20 px-1.5 py-0.5 text-xs font-semibold text-warning-foreground"
               }
             >
+              {item.uploaded ? <CheckIcon className="size-3" aria-hidden="true" /> : null}
               {item.uploaded ? "Uploaded" : "Not yet"}
             </span>
           </li>
         ))}
       </ul>
-      <figcaption className="border-t border-dashed pt-3 text-muted-foreground">
-        Cut-off <b className="font-semibold text-foreground">Sun 10 Jan 2027</b>
+      <figcaption className="border-t bg-muted/60 px-5 py-3 text-muted-foreground">
+        Cut-off <b className="font-semibold text-warning-foreground">Sun 10 Jan 2027</b>
         <br />
         Next reminder <b className="font-semibold text-foreground">Thu 7 Jan</b>, waiting for your
         approval
