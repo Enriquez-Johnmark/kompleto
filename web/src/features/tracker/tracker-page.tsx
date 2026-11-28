@@ -67,7 +67,7 @@ export function TrackerPage() {
 function TrackerTable({ clients }: { clients: TrackedClient[] }) {
   if (clients.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="border bg-card">
         <EmptyHeader>
           <EmptyTitle>No clients yet</EmptyTitle>
           <EmptyDescription>List each client's Payors on the client's page.</EmptyDescription>
@@ -88,27 +88,27 @@ function TrackerTable({ clients }: { clients: TrackedClient[] }) {
         <Badge variant="warning">{counts.uploaded} to check</Badge>
         <Badge variant="destructive">{counts.missing} missing</Badge>
       </div>
-      <Card>
-        <CardContent>
+      <Card className="py-0">
+        <CardContent className="px-0">
           <Table>
-            <TableHeader>
+            <TableHeader className="bg-muted/60">
               <TableRow>
-                <TableHead>Client</TableHead>
-                <TableHead>Payors</TableHead>
+                <TableHead className="w-2/5 pl-4">Client</TableHead>
+                <TableHead className="pr-4">Payors</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {clients.map((client) => (
                 <TableRow key={client.id} className="[&>td]:align-top">
-                  <TableCell className="whitespace-normal">
+                  <TableCell className="pl-4 whitespace-normal">
                     <Link
                       to={`/clients/${client.id}?tab=documents`}
-                      className="font-medium hover:underline"
+                      className="font-semibold hover:underline"
                     >
                       {client.business_name}
                     </Link>
                   </TableCell>
-                  <TableCell className="whitespace-normal">
+                  <TableCell className="pr-4 whitespace-normal">
                     <PayorList client={client} />
                   </TableCell>
                 </TableRow>
