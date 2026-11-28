@@ -25,7 +25,7 @@ export function PeriodsTab({ clientId, periods }: PeriodsTabProps) {
   const shown = showAll ? periods : periods.slice(0, 3)
   if (periods.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="border bg-card">
         <EmptyHeader>
           <EmptyTitle>Nothing due in the next 12 months</EmptyTitle>
           <EmptyDescription>
@@ -41,12 +41,13 @@ export function PeriodsTab({ clientId, periods }: PeriodsTabProps) {
         <Card key={period.label}>
           <CardHeader>
             <CardTitle>{period.label}</CardTitle>
-            <CardDescription>
-              Cut-off{" "}
-              <span className="font-medium text-foreground">{formatDate(period.cut_off)}</span>
-              {period.draft_dates.length > 0
-                ? ` · Reminders drafted on ${period.draft_dates.map(formatDate).join(", ")}`
-                : null}
+            <CardDescription className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="rounded-sm bg-warning/20 px-1.5 py-0.5 font-medium text-warning-foreground">
+                Cut-off <span className="font-semibold">{formatDate(period.cut_off)}</span>
+              </span>
+              {period.draft_dates.length > 0 ? (
+                <span>Reminders drafted on {period.draft_dates.map(formatDate).join(", ")}</span>
+              ) : null}
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-6 lg:grid-cols-2">
@@ -82,8 +83,8 @@ export function PeriodsTab({ clientId, periods }: PeriodsTabProps) {
               </TableBody>
             </Table>
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-medium">Documents to ask for</h3>
-              <ul className="flex list-disc flex-col gap-1 pl-4 text-sm">
+              <h3 className="text-sm font-semibold">Documents to ask for</h3>
+              <ul className="flex list-disc flex-col gap-1 pl-4 text-sm marker:text-primary">
                 {period.owed.map((document) => (
                   <li key={document}>{document}</li>
                 ))}

@@ -18,7 +18,7 @@ export function UploadsCard({ clientId, uploads }: UploadsCardProps) {
   const markReceived = useMarkReceived(clientId)
   if (uploads.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="border bg-card">
         <EmptyHeader>
           <EmptyTitle>Nothing uploaded yet</EmptyTitle>
           <EmptyDescription>

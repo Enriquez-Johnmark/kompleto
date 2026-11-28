@@ -10,7 +10,7 @@ import { formatDay } from "@/lib/dates"
 export function RepliesCard({ replies }: { replies: ReplySummary[] }) {
   if (replies.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="border bg-card">
         <EmptyHeader>
           <EmptyTitle>No replies yet</EmptyTitle>
           <EmptyDescription>
