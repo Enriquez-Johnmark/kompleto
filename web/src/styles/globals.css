@@ -1,77 +1,89 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./shadcn.css";
-@import "@fontsource-variable/geist";
+/* Archivo with its width axis, so headings and tables can run a little
+   condensed while body text stays at normal width. */
+@import "@fontsource-variable/archivo/wdth.css";
 
 @custom-variant dark (&:is(.dark *));
 
-/* Kompleto's theme: shadcn's neutral palette with a teal primary, the
-   colour of a ticked checklist. Change colours here, never in components. */
+/* Kompleto's theme: the BIR receiving window. A cool paper ground with a
+   faint green tint, a rail and primary actions in BIR-form green, the
+   received state in stamp violet, cut-off warnings in amber, and red only
+   for what has failed. Change colours here, never in components. */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: oklch(0.982 0.005 160);
+  --foreground: oklch(0.22 0.025 165);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
+  --card-foreground: oklch(0.22 0.025 165);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.511 0.096 186.391);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --success: oklch(0.527 0.137 150.069);
-  --warning: oklch(0.666 0.179 58.318);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.704 0.14 182.503);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.511 0.096 186.391);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.704 0.14 182.503);
+  --popover-foreground: oklch(0.22 0.025 165);
+  --primary: oklch(0.4 0.075 160);
+  --primary-foreground: oklch(0.985 0.006 160);
+  --secondary: oklch(0.945 0.016 160);
+  --secondary-foreground: oklch(0.32 0.055 160);
+  --muted: oklch(0.958 0.008 160);
+  --muted-foreground: oklch(0.47 0.022 165);
+  --accent: oklch(0.942 0.018 160);
+  --accent-foreground: oklch(0.22 0.025 165);
+  --destructive: oklch(0.52 0.19 27);
+  --success: oklch(0.46 0.1 155);
+  --warning: oklch(0.74 0.15 70);
+  --warning-foreground: oklch(0.47 0.11 58);
+  --received: oklch(0.48 0.16 300);
+  --border: oklch(0.9 0.013 160);
+  --input: oklch(0.86 0.016 160);
+  --ring: oklch(0.52 0.1 160);
+  --selection: oklch(0.88 0.07 160);
+  --radius: 0.375rem;
+  --sidebar: oklch(0.36 0.07 160);
+  --sidebar-foreground: oklch(0.94 0.022 160);
+  --sidebar-muted: oklch(0.8 0.04 160);
+  --sidebar-primary: oklch(0.982 0.005 160);
+  --sidebar-primary-foreground: oklch(0.3 0.06 160);
+  --sidebar-accent: oklch(0.42 0.074 160);
+  --sidebar-accent-foreground: oklch(0.99 0.004 160);
+  --sidebar-border: oklch(0.44 0.06 160);
+  --sidebar-ring: oklch(0.82 0.09 160);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.777 0.152 181.912);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --success: oklch(0.792 0.209 151.711);
-  --warning: oklch(0.828 0.189 84.429);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.6 0.118 184.704);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.777 0.152 181.912);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.6 0.118 184.704);
+  --background: oklch(0.175 0.012 165);
+  --foreground: oklch(0.94 0.01 160);
+  --card: oklch(0.215 0.014 165);
+  --card-foreground: oklch(0.94 0.01 160);
+  --popover: oklch(0.235 0.015 165);
+  --popover-foreground: oklch(0.94 0.01 160);
+  --primary: oklch(0.76 0.11 160);
+  --primary-foreground: oklch(0.2 0.03 165);
+  --secondary: oklch(0.29 0.03 160);
+  --secondary-foreground: oklch(0.9 0.03 160);
+  --muted: oklch(0.255 0.014 165);
+  --muted-foreground: oklch(0.72 0.02 160);
+  --accent: oklch(0.28 0.02 160);
+  --accent-foreground: oklch(0.94 0.01 160);
+  --destructive: oklch(0.7 0.17 25);
+  --success: oklch(0.76 0.12 155);
+  --warning: oklch(0.8 0.14 75);
+  --warning-foreground: oklch(0.84 0.12 78);
+  --received: oklch(0.76 0.12 300);
+  --border: oklch(0.32 0.018 165);
+  --input: oklch(0.38 0.02 165);
+  --ring: oklch(0.66 0.1 160);
+  --selection: oklch(0.42 0.07 160);
+  --sidebar: oklch(0.25 0.045 160);
+  --sidebar-foreground: oklch(0.92 0.02 160);
+  --sidebar-muted: oklch(0.76 0.035 160);
+  --sidebar-primary: oklch(0.36 0.07 160);
+  --sidebar-primary-foreground: oklch(0.98 0.006 160);
+  --sidebar-accent: oklch(0.3 0.055 160);
+  --sidebar-accent-foreground: oklch(0.98 0.006 160);
+  --sidebar-border: oklch(0.32 0.045 160);
+  --sidebar-ring: oklch(0.7 0.09 160);
 }
 
 @theme inline {
-  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -90,11 +102,14 @@
   --color-destructive: var(--destructive);
   --color-success: var(--success);
   --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-received: var(--received);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
   --color-sidebar-accent: var(--sidebar-accent);
@@ -108,11 +123,48 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
+/* Headings, titles and table heads: Archivo a little condensed, so long
+   Client names and dense columns fit; body text stays at normal width. */
+@utility cn-font-heading {
+  font-stretch: 92%;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scrollbar-color: var(--input) transparent;
+  }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    /* Dates and counts line up in every column. */
+    font-variant-numeric: tabular-nums;
+    caret-color: var(--primary);
+  }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 92%;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background-color: var(--selection);
+    color: var(--foreground);
+  }
+  a {
+    text-underline-offset: 0.2em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }
