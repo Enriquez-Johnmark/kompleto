@@ -35,7 +35,7 @@ export function CalendarPage() {
       />
       {calendar.isPending ? <Skeleton className="h-96" /> : null}
       {calendar.isError ? <QueryError error={calendar.error} /> : null}
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {[...months].map(([month, entries]) => (
           <Card key={month} size="sm">
             <CardHeader>
@@ -46,8 +46,8 @@ export function CalendarPage() {
                 {entries.map((entry) => (
                   <li key={`${entry.form}-${entry.period}`} className="flex flex-col gap-0.5 py-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium">{entry.form}</span>
-                      <span className="text-sm tabular-nums">{formatDate(entry.due)}</span>
+                      <span className="font-semibold text-primary">{entry.form}</span>
+                      <span className="text-sm">{formatDate(entry.due)}</span>
                     </div>
                     <div className="flex flex-wrap items-center gap-1 text-xs text-muted-foreground">
                       {entry.period}
