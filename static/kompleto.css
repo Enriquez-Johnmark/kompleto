@@ -1,65 +1,91 @@
-/* The Client's upload pages: phone first, no web fonts, Kompleto's teal.
+/* The Client's upload pages: phone first, no web fonts (a Client may be on
+   slow mobile data), in Kompleto's BIR-form green on cool paper.
    Colours match web/src/styles/globals.css. */
 :root {
-  --bg: #f5f6f7;
+  --bg: #f6faf8;
   --card: #fff;
-  --text: #1c1f23;
-  --muted: #6b7280;
-  --border: #e4e6ea;
-  --primary: #0f766e;
-  --primary-text: #fff;
-  --done: #15803d;
-  --done-bg: #ecfdf3;
-  --todo: #92400e;
-  --todo-bg: #fff7e6;
-  --error: #b42318;
-  --error-bg: #fef3f2;
+  --text: #17241e;
+  --muted: #56635d;
+  --border: #dbe5e0;
+  --input: #c9d6d0;
+  --primary: #1a5439;
+  --primary-hover: #12412b;
+  --primary-text: #f6faf8;
+  --ring: #5f9c80;
+  --done: #1d6b47;
+  --done-bg: #e6f2ec;
+  --todo: #7a4a12;
+  --todo-bg: #fbefd9;
+  --error: #b02a1e;
+  --error-bg: #fcecea;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
+html { border-top: 4px solid var(--primary); }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  caret-color: var(--primary);
 }
+::selection { background: #cfe6da; color: var(--text); }
 main {
   max-width: 34rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: 1.5rem 1rem 3rem;
 }
 .card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(23 36 30 / 5%);
   padding: 1.25rem;
   margin-top: 1rem;
 }
-h1 { font-size: 1.4rem; line-height: 1.25; margin: 0 0 .5rem; }
-p { margin: .5rem 0; }
+h1 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 .5rem; text-wrap: balance; }
+p { margin: .5rem 0; text-wrap: pretty; }
 .muted { color: var(--muted); font-size: .9rem; }
 ul.owed { list-style: none; padding: 0; margin: .75rem 0 0; }
 ul.owed li {
   display: flex; justify-content: space-between; gap: .75rem; align-items: center;
   padding: .7rem 0; border-top: 1px solid var(--border);
 }
-.chip { flex-shrink: 0; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: .15rem .6rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .3rem; flex-shrink: 0;
+  font-size: .8rem; font-weight: 600; border-radius: 3px; padding: .15rem .5rem;
+}
+.chip svg { width: .9rem; height: .9rem; }
 .done { color: var(--done); background: var(--done-bg); }
 .todo { color: var(--todo); background: var(--todo-bg); }
 [hidden] { display: none !important; }
 label { display: block; margin: 1rem 0 .35rem; font-weight: 600; font-size: .95rem; }
 select, input[type=text], input[type=file] {
   font: inherit; width: 100%; padding: .6rem .7rem;
-  border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
+  border: 1px solid var(--input); border-radius: 6px; background: #fff; color: var(--text);
 }
 input[type=file] { padding: .5rem; }
-select:focus, input:focus, button:focus-visible { outline: 3px solid #99d6cf; outline-offset: 1px; }
+input[type=file]::file-selector-button {
+  font: inherit; font-weight: 600; margin-right: .75rem; padding: .35rem .75rem;
+  border: 1px solid var(--input); border-radius: 5px; background: var(--done-bg); color: var(--primary);
+  cursor: pointer;
+}
+select:focus, input:focus, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--ring); outline-offset: 1px;
+}
 button {
   font: inherit; font-weight: 600; width: 100%; min-height: 48px; margin-top: 1.25rem;
-  border: 0; border-radius: 10px; background: var(--primary); color: var(--primary-text); cursor: pointer;
+  border: 0; border-radius: 6px; background: var(--primary); color: var(--primary-text); cursor: pointer;
+  transition: background-color 150ms ease-out;
 }
-button:disabled { opacity: .6; }
-.error, .sent { font-weight: 600; border-radius: 10px; padding: .6rem .8rem; }
+button:hover { background: var(--primary-hover); }
+button:disabled { opacity: .6; cursor: progress; }
+.error, .sent { font-weight: 600; border-radius: 6px; padding: .6rem .8rem; }
 .error { color: var(--error); background: var(--error-bg); }
 .sent { color: var(--done); background: var(--done-bg); }
 .footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 1.5rem; }
-.footer a { color: inherit; }
+.footer a { color: inherit; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
+form.upload > label:first-of-type { margin-top: 0; }
