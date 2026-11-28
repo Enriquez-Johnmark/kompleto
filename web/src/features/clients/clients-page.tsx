@@ -62,7 +62,7 @@ function ClientList({ clients }: { clients: ClientSummary[] }) {
 
   if (clients.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="border bg-card">
         <EmptyHeader>
           <EmptyTitle>No clients yet</EmptyTitle>
           <EmptyDescription>Add them one at a time, or import a spreadsheet.</EmptyDescription>
@@ -77,8 +77,8 @@ function ClientList({ clients }: { clients: ClientSummary[] }) {
   }
 
   return (
-    <Card>
-      <CardContent className="flex flex-col gap-4">
+    <Card className="gap-0 py-0">
+      <CardContent className="border-b py-3">
         <div className="relative max-w-sm">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -92,58 +92,58 @@ function ClientList({ clients }: { clients: ClientSummary[] }) {
             }
           />
         </div>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Client</TableHead>
-              <TableHead className="hidden sm:table-cell">Contact</TableHead>
-              <TableHead className="hidden md:table-cell">Language</TableHead>
-              <TableHead>Forms</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {shown.map((client) => (
-              <TableRow key={client.id}>
-                <TableCell className="whitespace-normal">
-                  <Link to={`/clients/${client.id}`} className="font-medium hover:underline">
-                    {client.business_name}
-                  </Link>
-                  {client.paused ? (
-                    <Badge variant="outline" className="ml-2">
-                      Paused
-                    </Badge>
-                  ) : null}
-                </TableCell>
-                <TableCell className="hidden sm:table-cell">
-                  <div className="flex flex-col">
-                    <span>{client.contact_first_name}</span>
-                    <span className="text-xs text-muted-foreground">{client.email}</span>
-                  </div>
-                </TableCell>
-                <TableCell className="hidden md:table-cell">
-                  {client.language === "taglish" ? "Taglish" : "English"}
-                </TableCell>
-                <TableCell className="whitespace-normal">
-                  <div className="flex flex-wrap gap-1">
-                    {client.forms.map((form) => (
-                      <Badge key={form} variant="secondary">
-                        {form}
-                      </Badge>
-                    ))}
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
-            {shown.length === 0 ? (
-              <TableRow>
-                <TableCell colSpan={4} className="text-center text-muted-foreground">
-                  No client matches "{query}".
-                </TableCell>
-              </TableRow>
-            ) : null}
-          </TableBody>
-        </Table>
       </CardContent>
+      <Table>
+        <TableHeader className="bg-muted/60">
+          <TableRow>
+            <TableHead className="pl-4">Client</TableHead>
+            <TableHead className="hidden sm:table-cell">Contact</TableHead>
+            <TableHead className="hidden md:table-cell">Language</TableHead>
+            <TableHead className="pr-4">Forms</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {shown.map((client) => (
+            <TableRow key={client.id}>
+              <TableCell className="pl-4 whitespace-normal">
+                <Link to={`/clients/${client.id}`} className="font-semibold hover:underline">
+                  {client.business_name}
+                </Link>
+                {client.paused ? (
+                  <Badge variant="outline" className="ml-2">
+                    Paused
+                  </Badge>
+                ) : null}
+              </TableCell>
+              <TableCell className="hidden sm:table-cell">
+                <div className="flex flex-col">
+                  <span>{client.contact_first_name}</span>
+                  <span className="text-xs text-muted-foreground">{client.email}</span>
+                </div>
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                {client.language === "taglish" ? "Taglish" : "English"}
+              </TableCell>
+              <TableCell className="pr-4 whitespace-normal">
+                <div className="flex flex-wrap gap-1">
+                  {client.forms.map((form) => (
+                    <Badge key={form} variant="secondary">
+                      {form}
+                    </Badge>
+                  ))}
+                </div>
+              </TableCell>
+            </TableRow>
+          ))}
+          {shown.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={4} className="text-center text-muted-foreground">
+                No client matches "{query}".
+              </TableCell>
+            </TableRow>
+          ) : null}
+        </TableBody>
+      </Table>
     </Card>
   )
 }
