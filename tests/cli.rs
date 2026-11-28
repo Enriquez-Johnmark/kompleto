@@ -11,6 +11,12 @@ use kompleto::kompleto::firms::Firms;
 use sqlx::PgPool;
 
 async fn kompleto(pool: &PgPool, args: &[&str]) -> Output {
+    kompleto_on(pool, "", args).await
+}
+
+/// Runs the command as if today were `demo_date` (`DEMO_DATE`, empty for
+/// the real date), so a test with a fixed clock and the command agree.
+async fn kompleto_on(pool: &PgPool, demo_date: &str, args: &[&str]) -> Output {
     let mut cmd = Command::new(env!("CARGO_BIN_EXE_kompleto"));
     cmd.args(args)
         .env("DATABASE_URL", common::database_url(pool).await)
@@ -19,7 +25,7 @@ async fn kompleto(pool: &PgPool, args: &[&str]) -> Output {
         .env("FILE_MASTER_KEY", "ab".repeat(32))
         // Empty, so a developer's .env can't fill them in.
         .env("CLAMD_ADDR", "")
-        .env("DEMO_DATE", "");
+        .env("DEMO_DATE", demo_date);
     tokio::task::spawn_blocking(move || cmd.output().unwrap())
         .await
         .unwrap()
@@ -210,9 +216,11 @@ async fn l1_the_operator_lists_approves_and_declines_requests(pool: PgPool) {
     signups.request("Spam Inc", "spam@spam.test", true).await.unwrap();
     let pending = signups.pending().await.unwrap();
 
-    let listed = kompleto(&pool, &["requests"]).await;
-    let approved = kompleto(&pool, &["requests", "approve", &pending[0].id.to_string()]).await;
-    let declined = kompleto(&pool, &["requests", "decline", &pending[1].id.to_string()]).await;
+    // The requests were made on the test clock's day; the command runs on it too.
+    let today = "2026-10-21";
+    let listed = kompleto_on(&pool, today, &["requests"]).await;
+    let approved = kompleto_on(&pool, today, &["requests", "approve", &pending[0].id.to_string()]).await;
+    let declined = kompleto_on(&pool, today, &["requests", "decline", &pending[1].id.to_string()]).await;
 
     let listed = String::from_utf8_lossy(&listed.stdout);
     assert!(
