@@ -20,7 +20,7 @@ export function Logo({ className, variant = "default" }: LogoProps) {
           width="32"
           height="32"
           rx="5"
-          className={variant === "rail" ? "fill-sidebar-primary" : "fill-primary"}
+          className={variant === "rail" ? "fill-sidebar-foreground" : "fill-primary"}
         />
         <path
           d="M9 16.5l4.5 4.5L23 11.5"
