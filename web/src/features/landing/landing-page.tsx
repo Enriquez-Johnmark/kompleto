@@ -108,18 +108,9 @@ const questions = [
   },
 ]
 
-function Eyebrow({ children }: { children: string }) {
-  return (
-    <p className="font-mono text-xs font-semibold tracking-widest text-primary uppercase">
-      {children}
-    </p>
-  )
-}
-
-function SectionHead({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+function SectionHead({ title, text }: { title: string; text?: string }) {
   return (
     <div className="mb-10 grid max-w-2xl gap-3">
-      <Eyebrow>{eyebrow}</Eyebrow>
       <h2 className="font-heading text-3xl font-bold tracking-tight text-balance md:text-4xl">
         {title}
       </h2>
@@ -174,8 +165,7 @@ export function LandingPage() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 md:grid-cols-[1.15fr_0.85fr] md:py-20">
           <div className="min-w-0">
-            <Eyebrow>For bookkeepers in the Philippines</Eyebrow>
-            <h1 className="mt-4 font-heading text-4xl leading-[1.05] font-extrabold tracking-tight text-balance md:text-6xl">
+            <h1 className="font-heading text-4xl leading-[1.05] font-extrabold tracking-tight text-balance md:text-6xl">
               Your clients send their documents.{" "}
               <span className="text-primary">You stop chasing.</span>
             </h1>
@@ -191,7 +181,8 @@ export function LandingPage() {
               </Button>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">
-              Free for 4 weeks. Nothing is sent without your approval.
+              For bookkeepers in the Philippines. Free for 4 weeks. Nothing is sent without your
+              approval.
             </p>
           </div>
           <ChecklistSample />
@@ -207,10 +198,7 @@ export function LandingPage() {
         </section>
 
         <section id="how" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-16 md:py-20">
-          <SectionHead
-            eyebrow="How it works"
-            title="Four steps, and most of them happen without you."
-          />
+          <SectionHead title="Four steps, and most of them happen without you." />
           <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="grid content-start gap-2">
@@ -227,7 +215,6 @@ export function LandingPage() {
         <section id="demo" className="scroll-mt-16 border-t">
           <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
             <SectionHead
-              eyebrow="See it working"
               title="A bookkeeper's week, in two and a half minutes."
               text="A demo firm with 15 made-up clients, three days before the December cut-off."
             />
@@ -277,10 +264,7 @@ export function LandingPage() {
 
         <section id="features" className="scroll-mt-16 border-t">
           <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-            <SectionHead
-              eyebrow="What's included"
-              title="Built around how Philippine bookkeepers already work."
-            />
+            <SectionHead title="Built around how Philippine bookkeepers already work." />
             <div className="grid gap-x-12 md:grid-cols-2">
               {features.map((feature) => (
                 <div key={feature.title} className="grid gap-1.5 border-t py-5">
@@ -292,9 +276,8 @@ export function LandingPage() {
 
             <div className="mt-16 grid items-center gap-8 md:grid-cols-[0.9fr_1.1fr]">
               <div className="grid gap-3">
-                <Eyebrow>2307 tracker</Eyebrow>
                 <h3 className="font-heading text-2xl font-bold text-balance">
-                  Know which 2307s are still missing, Payor by Payor.
+                  The 2307 tracker: know which 2307s are still missing, Payor by Payor.
                 </h3>
                 <p className="text-muted-foreground">
                   List the businesses that withhold tax from each client, or pick them from a Xero
@@ -313,9 +296,8 @@ export function LandingPage() {
                 alt="A client's payroll chasing settings: paydays and contribution due days"
               />
               <div className="grid gap-3 max-md:row-start-1">
-                <Eyebrow>Payroll chasing</Eyebrow>
                 <h3 className="font-heading text-2xl font-bold text-balance">
-                  Timesheets before payday. Receipts after the due date.
+                  Payroll chasing: timesheets before payday, receipts after the due date.
                 </h3>
                 <p className="text-muted-foreground">
                   For clients who run payroll, Kompleto asks for timesheets or DTRs, overtime and
@@ -330,7 +312,7 @@ export function LandingPage() {
 
         <section className="border-t">
           <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-            <SectionHead eyebrow="Safe by design" title="It chases documents. Nothing more." />
+            <SectionHead title="It chases documents. Nothing more." />
             <div className="grid gap-8 md:grid-cols-3">
               {limits.map((limit) => (
                 <div key={limit.title} className="grid content-start gap-2">
@@ -344,7 +326,7 @@ export function LandingPage() {
 
         <section id="pricing" className="scroll-mt-16 border-t">
           <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
-            <SectionHead eyebrow="Pricing" title="Try it free with your real clients." />
+            <SectionHead title="Try it free with your real clients." />
             <div className="grid overflow-hidden rounded-xl border bg-card md:grid-cols-2">
               <div className="grid content-start gap-3 p-8">
                 <h3 className="font-heading text-lg font-semibold">First 4 weeks</h3>
@@ -391,7 +373,7 @@ export function LandingPage() {
         </section>
 
         <section id="questions" className="mx-auto max-w-6xl scroll-mt-16 px-4 py-16 md:py-20">
-          <SectionHead eyebrow="Questions" title="What bookkeepers ask first." />
+          <SectionHead title="What bookkeepers ask first." />
           <div className="max-w-3xl">
             {questions.map((item) => (
               <details key={item.question} className="group border-t py-4">
