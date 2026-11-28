@@ -2,6 +2,10 @@
 
 Every owner-approved decision, newest first, with the date it was made. Decisions that a later one replaced stay here, marked **superseded**, so the reasoning trail survives. `AGENTS.md` lists only the decisions in force.
 
+## 2026-11-28
+
+- **Each product gets its own look, at the owner's request; method: Impeccable's playbooks.** The owner: "all of our projects and products are the same UI, make it different UI, also refine and enhance the UI/UX, not AI slop, use impeccable skills." Impeccable (github.com/pbakaus/impeccable, commit `2fc5e14`, Apache-2.0) is followed by hand, as its engine couldn't run here. Kompleto's look is the BIR receiving window: Archivo (with its width axis) in place of Geist, a BIR-form green rail and primary, a cool paper ground with a faint green tint, stamp violet for the received state, amber for cut-offs, red only for failures, high density, and two signature moves: a received Owed document reads as a violet date stamp, and the dashboard shows the month's cut-offs and BIR due dates on a slim strip. Every page, route, behaviour, test and rule stays; only the visual layer changes, and copy changes come in their own commits with the same meaning. The design is described in `docs/frontend.md` → "Visual design"; it replaces the shadcn neutral palette with a teal primary that the app had.
+
 ## 2026-11-10
 
 - **UI polish with `ui-taste`:** Uizze's `ui-taste` skill (v0.3.0, Apache-2.0) is added, pinned and recorded, without the paid Uizze MCP. Every product gets an audit (look only, with real desktop and phone screenshots), then a polish pass that keeps its current look, one product at a time: Lab Report Assistant, Kompleto, Balanse, Review Triage Agent, Help Assistant, then the portfolio; each product's screenshots, video and portfolio page are remade before the next starts. Every rule that protects an acceptance criterion stays in code, and every test must still pass (owner: "yes to all").

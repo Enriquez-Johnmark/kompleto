@@ -39,6 +39,7 @@ Record every approved decision, dated, in `docs/decisions.md`, and update the su
 - **Product names (2026-10-24):** the engine is Nudgewright; the products are Kompleto, Balanse, Kotasyon, Biyahe (re-checked before its build), Iskedyul and Rekord (was Resibo). No trademarks filed until each product's paid launch.
 - **Shared email (2026-10-24):** one Resend account for all products; Kompleto's daily budget becomes 60 (configurable) once Balanse runs live.
 - **API key in cloud sessions (2026-11-08):** the owner's key is the environment variable `OWNER_ANTHROPIC_API_KEY`, never `ANTHROPIC_API_KEY`, which Claude Code itself reads; every product falls back to it.
+- **Own look (2026-11-28):** each product gets its own visual world, by Impeccable's playbooks followed by hand. Kompleto's is the BIR receiving window: Archivo, a BIR-form green rail, stamp violet for received, amber cut-offs (`docs/frontend.md` → "Visual design").
 - **Owner constraints:** no network, no interviews or sales calls, no paid ads. Written, asynchronous contact is fine.
 
 ## Evidence

@@ -1,6 +1,6 @@
 # Frontend: the React app
 
-Status: owner-approved direction (showcase round, 2026-10-22, `docs/decisions.md`); the conventions below are binding for all code in `web/`. Why React and why it is served by the Rust binary: `docs/adr/0005-react-app-served-by-the-rust-binary.md`.
+Status: owner-approved direction (showcase round, 2026-10-22; the visual design replaced 2026-11-28, `docs/decisions.md`); the conventions below are binding for all code in `web/`. Why React and why it is served by the Rust binary: `docs/adr/0005-react-app-served-by-the-rust-binary.md`.
 
 Before writing or reviewing React, read the skills in `.claude/skills/`:
 
@@ -59,6 +59,39 @@ Vendored files (`components/ui/`, `shadcn.css`) and `pnpm-lock.yaml` don't count
 6. **Small and boring.** Few dependencies, no global store, no clever abstractions. Copy a pattern twice before extracting it a third time.
 7. **Dates are shown, not computed.** The API sends dates and times; the app formats them in Manila time. It never works out a Cut-off, a deadline or "days left" on its own.
 
+## Visual design
+
+Decided 2026-11-28 (`docs/decisions.md`): each product gets its own look, at the owner's request. The method is Impeccable's playbooks (github.com/pbakaus/impeccable, commit `2fc5e14`, Apache-2.0), followed by hand: its engine isn't installed, so nothing of it runs here. Kompleto's pages are **Operate** surfaces: the world lends type, palette, density and one signature move, and the navigation and controls stay the standard shadcn ones.
+
+**The world** is the BIR receiving window and the accordion file folder: forms in green ink, the violet "RECEIVED" date stamp a bookkeeper waits for. It never turns a screen into a costume of that world (no ledger paper, no rubber stamps scattered about, no tilted receipts, no monospace).
+
+**Type.** Archivo, one family, self-hosted from `@fontsource-variable/archivo` with its width axis (`wdth.css`). Headings, card titles and table heads run slightly condensed (`font-stretch: 92%`, the `cn-font-heading` utility); body text stays at normal width. Numerals are tabular everywhere, so dates and counts line up. A fixed rem scale: page titles `text-2xl`, section titles `text-lg`, card titles `text-base`, body and tables `text-sm`, metadata `text-xs`; table heads are small condensed capitals.
+
+**Palette** (roles in `styles/globals.css`, light and dark):
+
+| Role | Token | Use |
+|---|---|---|
+| Rail and header | `--sidebar` (BIR-form green, about `oklch(0.36 0.07 160)`) | the navigation rail, the phone header, the login and document pages' headers; the current page reads as paper (`--sidebar-primary`) pulled out of the rail |
+| Ground | `--background` (cool paper with a faint green tint) | page ground; cards and form fields are white on it |
+| Primary | `--primary` (the same green) | primary buttons, links, the open tab's underline, BIR due dates |
+| Received | `--received` (stamp violet) | the received state only: the stamp, the tracker's "Received", "Everything received" |
+| Warning | `--warning`, `--warning-foreground` (amber) | cut-offs, "to check", held reminders |
+| Destructive | `--destructive` (red) | failures only: bounces, missing 2307s, errors |
+| Success | `--success` | sent, replied, uploaded |
+
+Text contrast is at least 4.5:1 on every ground, in both themes. Selection, caret, scrollbars and focus rings take the palette. The `.dark` theme is kept up to date with the light one, though the app has no switch for it yet.
+
+**Density** is high: a bookkeeper scans many Clients at once. Tables run edge to edge in their card under a tinted head row; the dashboard's missing documents wrap as small chips; the summary is one line, not a row of big-number cards.
+
+**Signature moves**, each one concrete and functional:
+
+- **The received stamp** (`components/received-stamp.tsx`): when the Firm marks an Upload received, its status reads as a compact, outlined, square-cornered violet stamp, "RECEIVED · 3 JAN 2027". It is the only place the stamp appears; elsewhere the received state is a plain violet badge or text.
+- **The cut-off strip** (`features/dashboard/cut-off-strip.tsx`): on the dashboard, the days of the month of the nearest Cut-off as a slim strip, Clients' Cut-offs filled amber and BIR due dates ticked in green, weekends shaded, with the marked days listed underneath (the list is what screen readers get). Every date comes from the dashboard and calendar APIs; the strip only lays them out by day and never works out a date (principle 7).
+
+**Bans** (Impeccable's craft floor): no kicker labels above headings, no gradient text, no one-sided borders or bars on rounded boxes, no glass or blur as decoration, no hard offset shadows, no emoji or unicode glyphs as icons (lucide only), no monospace as costume, no grids of identical icon-heading-text cards, no big-number metric tiles, no cards inside cards. Motion is 150–250 ms and only for state; `prefers-reduced-motion` turns it off.
+
+**The Client's upload page** (`static/kompleto.css`, server-rendered) shares the palette, with a green top rule and a drawn tick, but keeps system fonts, so it stays light for a Client on mobile data.
+
 ## Stack
 
 | Need | Choice |
@@ -66,6 +99,7 @@ Vendored files (`components/ui/`, `shadcn.css`) and `pnpm-lock.yaml` don't count
 | Language | TypeScript, `strict`, no `any` |
 | Build | Vite, React 19.2 or later (the skills use `useEffectEvent` and `<Activity>`) |
 | Package manager | pnpm, exact versions, `pnpm-lock.yaml` committed |
+| Fonts | Archivo (variable, with its width axis), self-hosted from `@fontsource-variable/archivo` 5.3.0; SIL Open Font License 1.1, as fonts usually are |
 | Components | shadcn/ui on **Base UI** (shadcn's default for new projects; `base` in `components.json`), copied into `web/src/components/ui/`; Tailwind CSS v4; lucide-react icons |
 | shadcn command line | `pnpm dlx shadcn@4.22.1 … -c web` (pinned) |
 | Routing | React Router (client-side) |
@@ -192,7 +226,7 @@ Default exports only where a tool requires them (Vite config, lazy-loaded routes
 ### Styling
 
 - Semantic colour tokens only (`bg-primary`, `text-muted-foreground`, `border-destructive`): no raw colours such as `bg-blue-500`, no `dark:` overrides, no inline `style`, no CSS file per component.
-- The theme is CSS variables in `:root` and `.dark` inside `styles/globals.css`, registered with Tailwind's `@theme inline`. That is the only CSS file.
+- The theme is CSS variables in `:root` and `.dark` inside `styles/globals.css`, registered with Tailwind's `@theme inline`. That is the only CSS file. Its roles are listed under "Visual design" above; a new colour gets a role there before it is used.
 - `className` on a shadcn component is for layout (margins, width, grid placement). To change how it looks, use its variants; add a new `cva` variant in the component if none fits.
 - Spacing with `gap-*`, not `space-*`; sizes with `size-*` when width equals height.
 - Combine classes with `cn()` from `lib/utils.ts`.
