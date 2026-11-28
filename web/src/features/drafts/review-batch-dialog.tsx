@@ -95,9 +95,9 @@ export function ReviewBatchDialog({ drafts, onApproved }: ReviewBatchDialogProps
             </AlertDescription>
           </Alert>
         ) : (
-          <ol className="-mx-1 flex flex-col gap-4 overflow-y-auto px-1">
+          <ol className="-mx-1 flex flex-col divide-y overflow-y-auto border-y px-1">
             {reviewed.map((draft) => (
-              <li key={draft.id} className="flex flex-col gap-2">
+              <li key={draft.id} className="flex flex-col gap-2 py-4">
                 <DraftHeading draft={draft} />
                 <MessageText subject={draft.subject} body={draft.body} />
               </li>

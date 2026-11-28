@@ -101,7 +101,7 @@ export function DraftHeading({ draft }: { draft: DraftView }) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1">
       <div className="flex flex-wrap items-center gap-2">
-        <span className="font-medium">{draft.client}</span>
+        <span className="font-semibold">{draft.client}</span>
         <Badge variant="outline">{draft.source === "ai" ? "AI" : "Template"}</Badge>
       </div>
       <p className="text-sm text-muted-foreground">

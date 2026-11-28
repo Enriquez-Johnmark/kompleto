@@ -11,7 +11,7 @@ const troubled = new Set(["failed", "blocked", "unconfirmed"])
 /** Reminders approved in the last week, with how each is going (D7). */
 export function ApprovedList({ drafts }: { drafts: DraftView[] }) {
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex w-full max-w-4xl flex-col gap-3 pt-3">
       <h2 className="text-lg font-semibold">Approved this week</h2>
       {drafts.map((draft) => (
         <Card key={draft.id} size="sm">
@@ -30,7 +30,7 @@ export function ApprovedList({ drafts }: { drafts: DraftView[] }) {
             </Badge>
           </CardHeader>
           <CardContent className="flex flex-col gap-2">
-            <p className="font-medium">{draft.subject}</p>
+            <p>{draft.subject}</p>
             {draft.problem ? (
               <Alert variant="destructive">
                 <AlertDescription>Not sent: {draft.problem}</AlertDescription>

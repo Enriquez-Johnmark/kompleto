@@ -42,7 +42,7 @@ function WaitingDrafts({ drafts }: { drafts: DraftView[] }) {
 
   if (drafts.length === 0) {
     return (
-      <Empty className="border">
+      <Empty className="max-w-4xl border bg-card">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <InboxIcon />
@@ -66,8 +66,9 @@ function WaitingDrafts({ drafts }: { drafts: DraftView[] }) {
   }
 
   return (
-    <section className="flex flex-col gap-3">
-      <div className="sticky top-0 z-10 flex flex-wrap items-center justify-between gap-3 bg-background/95 py-2 backdrop-blur">
+    <section className="flex w-full max-w-4xl flex-col gap-3">
+      {/* Below the phone's green header, which also stays put. */}
+      <div className="sticky top-12 z-10 -mx-1 flex flex-wrap items-center justify-between gap-3 border-b bg-background px-1 py-2 md:top-0">
         <div className="flex items-center gap-2">
           <Checkbox
             id="select-all"
