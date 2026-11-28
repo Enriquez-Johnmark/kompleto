@@ -17,10 +17,10 @@ export function DocumentLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-svh bg-background">
       <ScrollRestoration />
-      <header className="border-b">
+      <header className="bg-sidebar text-sidebar-foreground">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" aria-label="Kompleto home">
-            <Logo />
+          <Link to="/" aria-label="Kompleto home" className="rounded-sm">
+            <Logo variant="rail" />
           </Link>
           <nav aria-label="Documents" className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {documents.map((document) => (
@@ -29,8 +29,8 @@ export function DocumentLayout({ children }: { children: ReactNode }) {
                 to={document.to}
                 className={({ isActive }) =>
                   cn(
-                    "text-muted-foreground hover:text-foreground",
-                    isActive && "font-medium text-foreground"
+                    "text-sidebar-muted hover:text-sidebar-accent-foreground",
+                    isActive && "font-semibold text-sidebar-accent-foreground"
                   )
                 }
               >

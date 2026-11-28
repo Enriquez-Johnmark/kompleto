@@ -59,8 +59,8 @@ export function AppShell() {
   return (
     <SidebarProvider>
       <Sidebar>
-        <SidebarHeader>
-          <Logo className="px-2 py-1.5" />
+        <SidebarHeader className="px-4 pt-4 pb-3">
+          <Logo variant="rail" />
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
@@ -78,11 +78,11 @@ export function AppShell() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-12 items-center gap-2 border-b px-4 md:hidden">
+        <header className="sticky top-0 z-20 flex h-12 items-center gap-2 bg-sidebar px-3 text-sidebar-foreground md:hidden">
           <SidebarTrigger />
-          <Logo />
+          <Logo variant="rail" />
         </header>
-        <main className="mx-auto flex w-full max-w-6xl flex-col gap-6 p-4 md:p-8">
+        <main className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 pt-5 pb-10 md:px-8 md:pt-7">
           <Outlet />
         </main>
       </SidebarInset>
@@ -112,13 +112,13 @@ function FirmMenu({ firmName, email }: { firmName?: string; email?: string }) {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <div className="flex flex-col gap-0.5 px-2 py-1.5 text-sm">
+        <div className="flex flex-col gap-0.5 border-t border-sidebar-border px-2 pt-3 pb-1.5 text-sm">
           {firmName ? (
-            <span className="truncate font-medium">{firmName}</span>
+            <span className="truncate font-semibold">{firmName}</span>
           ) : (
-            <Skeleton className="h-4 w-32" />
+            <Skeleton className="h-4 w-32 bg-sidebar-accent" />
           )}
-          {email ? <span className="truncate text-xs text-muted-foreground">{email}</span> : null}
+          {email ? <span className="truncate text-xs text-sidebar-muted">{email}</span> : null}
         </div>
       </SidebarMenuItem>
       <SidebarMenuItem>
