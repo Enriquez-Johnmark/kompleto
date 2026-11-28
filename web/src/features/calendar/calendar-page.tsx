@@ -1,12 +1,10 @@
-import { useQuery } from "@tanstack/react-query"
-
-import { api } from "@/api/client"
 import type { CalendarEntry } from "@/api/generated/CalendarEntry"
 import { PageHeader } from "@/components/page-header"
 import { QueryError } from "@/components/query-error"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
+import { useCalendar } from "@/features/calendar/queries"
 import { formatDate } from "@/lib/dates"
 
 const monthFormat = new Intl.DateTimeFormat("en-GB", {
@@ -23,11 +21,7 @@ function monthOf(isoDate: string) {
 
 /** B3: every BIR form's due date in the next 12 months. */
 export function CalendarPage() {
-  const calendar = useQuery({
-    queryKey: ["calendar"],
-    queryFn: () => api<CalendarEntry[]>("GET", "/api/calendar"),
-    staleTime: 60 * 60 * 1000,
-  })
+  const calendar = useCalendar()
   const months = new Map<string, CalendarEntry[]>()
   for (const entry of calendar.data ?? []) {
     const month = monthOf(entry.due)

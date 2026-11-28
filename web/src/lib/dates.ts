@@ -50,3 +50,16 @@ const stampFormat = new Intl.DateTimeFormat("en-GB", {
 export function formatStampDate(moment: string) {
   return stampFormat.format(new Date(moment))
 }
+
+const shortDayFormat = new Intl.DateTimeFormat("en-GB", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+})
+
+/** "2026-11-05" → "Thu 5 Nov". */
+export function formatShortDate(isoDate: string) {
+  const [year, month, day] = isoDate.split("-").map(Number)
+  return shortDayFormat.format(new Date(Date.UTC(year, month - 1, day))).replace(",", "")
+}

@@ -1,6 +1,7 @@
 import { CheckCheckIcon, ClockAlertIcon, FileUpIcon, InboxIcon, UserPlusIcon } from "lucide-react"
 import { Link } from "react-router"
 
+import type { CalendarEntry } from "@/api/generated/CalendarEntry"
 import type { Dashboard } from "@/api/generated/Dashboard"
 import type { DashboardClient } from "@/api/generated/DashboardClient"
 import { PageHeader } from "@/components/page-header"
@@ -24,7 +25,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import { useCalendar } from "@/features/calendar/queries"
 import { ClientFlags } from "@/features/dashboard/client-flags"
+import { CutOffStrip } from "@/features/dashboard/cut-off-strip"
 import { useDashboard } from "@/features/dashboard/queries"
 import { formatDate, formatDay } from "@/lib/dates"
 import { messageStatusLabel } from "@/lib/message-status"
@@ -32,6 +35,8 @@ import { messageStatusLabel } from "@/lib/message-status"
 /** H1: every Client with what's still missing, nearest cut-off first. */
 export function DashboardPage() {
   const dashboard = useDashboard()
+  // Started together with the dashboard, not after it.
+  const calendar = useCalendar()
   return (
     <>
       <PageHeader
@@ -40,12 +45,16 @@ export function DashboardPage() {
       />
       {dashboard.isPending ? <DashboardSkeleton /> : null}
       {dashboard.isError ? <QueryError error={dashboard.error} /> : null}
-      {dashboard.data ? <DashboardContent dashboard={dashboard.data} /> : null}
+      {dashboard.data ? (
+        <DashboardContent dashboard={dashboard.data} calendar={calendar.data} />
+      ) : null}
     </>
   )
 }
 
-function DashboardContent({ dashboard }: { dashboard: Dashboard }) {
+type DashboardContentProps = { dashboard: Dashboard; calendar?: CalendarEntry[] }
+
+function DashboardContent({ dashboard, calendar }: DashboardContentProps) {
   const { clients, held } = dashboard
   if (clients.length === 0) return <NoClients />
   const draftsWaiting = clients.reduce((total, client) => total + client.drafts_waiting, 0)
@@ -82,6 +91,7 @@ function DashboardContent({ dashboard }: { dashboard: Dashboard }) {
           </Button>
         ) : null}
       </div>
+      {calendar ? <CutOffStrip clients={clients} calendar={calendar} /> : null}
       <Card className="hidden py-0 md:flex">
         <Table>
           <TableHeader className="bg-muted/60">
