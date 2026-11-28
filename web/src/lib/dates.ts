@@ -38,3 +38,15 @@ export function formatDay(moment: string) {
 export function formatDateTime(moment: string) {
   return `${formatDay(moment)}, ${timeFormat.format(new Date(moment))}`
 }
+
+const stampFormat = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Manila",
+})
+
+/** An RFC 3339 moment → its Manila date as a stamp reads it, "5 Nov 2026". */
+export function formatStampDate(moment: string) {
+  return stampFormat.format(new Date(moment))
+}

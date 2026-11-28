@@ -1,6 +1,7 @@
 import { CheckIcon, DownloadIcon } from "lucide-react"
 
 import type { UploadView } from "@/api/generated/UploadView"
+import { ReceivedStamp } from "@/components/received-stamp"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -44,7 +45,10 @@ export function UploadsCard({ clientId, uploads }: UploadsCardProps) {
         ) : null}
         <ul className="flex flex-col divide-y">
           {uploads.map((upload) => (
-            <li key={upload.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+            <li
+              key={upload.id}
+              className="grid gap-x-4 gap-y-2 py-2.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center"
+            >
               <div className="flex min-w-0 flex-col gap-0.5">
                 <span className="text-sm font-medium">{upload.document}</span>
                 {upload.detail ? (
@@ -72,10 +76,11 @@ type UploadActionsProps = {
 
 function UploadActions({ clientId, upload, onReceived }: UploadActionsProps) {
   if (upload.deleted) return <Badge variant="outline">Deleted</Badge>
+  // A fixed column for the stamp or its button, so the rows line up.
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2 md:grid md:grid-cols-[9.5rem_auto_10.5rem] md:justify-items-start">
       {upload.received_at ? (
-        <Badge variant="success">Received {formatDay(upload.received_at)}</Badge>
+        <ReceivedStamp at={upload.received_at} />
       ) : (
         <Button variant="outline" size="sm" onClick={() => onReceived(upload.id)}>
           <CheckIcon data-icon="inline-start" />
@@ -91,7 +96,7 @@ function UploadActions({ clientId, upload, onReceived }: UploadActionsProps) {
         <DownloadIcon data-icon="inline-start" />
         Download
       </Button>
-      <span className="text-xs text-muted-foreground">
+      <span className="text-xs text-muted-foreground md:justify-self-end">
         Deleted by {formatDay(upload.delete_by)}
       </span>
     </div>

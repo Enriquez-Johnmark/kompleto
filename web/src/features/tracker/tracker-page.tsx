@@ -23,7 +23,7 @@ import { useAddPayor } from "@/features/clients/queries"
 import { trackerKeys, useTracker } from "@/features/tracker/queries"
 
 const statusBadge = {
-  received: { label: "Received", variant: "success" },
+  received: { label: "Received", variant: "received" },
   uploaded: { label: "Uploaded, to check", variant: "warning" },
   missing: { label: "Missing", variant: "destructive" },
 } as const
@@ -84,7 +84,7 @@ function TrackerTable({ clients }: { clients: TrackedClient[] }) {
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Badge variant="success">{counts.received} received</Badge>
+        <Badge variant="received">{counts.received} received</Badge>
         <Badge variant="warning">{counts.uploaded} to check</Badge>
         <Badge variant="destructive">{counts.missing} missing</Badge>
       </div>
